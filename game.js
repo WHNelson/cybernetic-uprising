@@ -80,7 +80,7 @@ function makeDroid(x,z){
  const aura=new THREE.PointLight(0xff334e,.6,2);aura.position.y=1.35;g.add(aura);
  return {group:g,x,z,stun:0,attack:0,phase:Math.random()*6,alive:true};
 }
-const enemies=[makeDroid(3.5,5.5),makeDroid(16.5,5.5),makeDroid(9.5,8.5),makeDroid(17.5,13.5)];
+const enemies=[makeDroid(3.5,5.5),makeDroid(16.5,5.5),makeDroid(8.5,9.5),makeDroid(17.5,13.5)];
 // First-person maintenance hammer: anchored to the camera, with a deliberately weighty swing.
 const weapon=new THREE.Group();camera.add(weapon);weapon.position.set(.48,-.43,-.72);weapon.rotation.set(-.08,-.14,-.12);
 const handle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.75,10),mat(0x5a4434,.35,.55));handle.rotation.x=Math.PI/2;handle.position.z=.18;weapon.add(handle);
