@@ -1,0 +1,10 @@
+{
+  "name": "Cybernetic Uprising",
+  "short_name": "Uprising",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#080d11",
+  "theme_color": "#090d11",
+  "icons": []
+}
