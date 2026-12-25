@@ -1,13 +1,13 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const root=document.querySelector('#game');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x07111a);scene.fog=new THREE.FogExp2(0x07111a,.038);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x172a36);scene.fog=new THREE.FogExp2(0x172a36,.012);
 const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,90);camera.position.set(2,1.7,2);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;root.appendChild(renderer.domElement);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.55;root.appendChild(renderer.domElement);
 const $=id=>document.getElementById(id),clock=new THREE.Clock();
 const mat=(color,metalness=.2,roughness=.55,emissive=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:emissive?1.2:0});
-const wallMat=mat(0x263b49,.72,.42),darkMat=mat(0x101d28,.65,.48),floorMat=mat(0x182630,.55,.62),trimMat=mat(0x547080,.8,.3),cyanMat=mat(0x42dfff,.35,.25,0x087b9a),amberMat=mat(0xffae55,.25,.3,0x9a4b13),redMat=mat(0xff334e,.25,.3,0x9c1027),whiteMat=mat(0xc9e4ed,.25,.3);
+const wallMat=mat(0x526b78,.48,.48),darkMat=mat(0x263b47,.42,.52),floorMat=mat(0x344650,.35,.65),trimMat=mat(0x91aab3,.65,.32),cyanMat=mat(0x42dfff,.25,.25,0x159fbd),amberMat=mat(0xffae55,.2,.3,0xb9631e),redMat=mat(0xff334e,.2,.3,0xc91b38),whiteMat=mat(0xc9e4ed,.25,.3);
 const raw=[
 '#####################',
 '#.........#.........#',
@@ -29,11 +29,11 @@ const raw=[
 const grid=raw.map(r=>r.split('')),W=grid[0].length,H=grid.length;
 const isWall=(x,z)=>{const c=grid[Math.floor(z)]?.[Math.floor(x)];return !c||c==='#'};
 const world=new THREE.Group();scene.add(world);
-scene.add(new THREE.HemisphereLight(0x9ccce0,0x101720,1.0));
-const keyLight=new THREE.DirectionalLight(0xc7e9ff,1.45);keyLight.position.set(5,11,4);keyLight.castShadow=true;keyLight.shadow.mapSize.set(1024,1024);keyLight.shadow.camera.left=-18;keyLight.shadow.camera.right=18;keyLight.shadow.camera.top=18;keyLight.shadow.camera.bottom=-18;scene.add(keyLight);
+scene.add(new THREE.HemisphereLight(0xc8e9ff,0x45515b,2.0));
+const keyLight=new THREE.DirectionalLight(0xe3f4ff,2.0);keyLight.position.set(5,11,4);keyLight.castShadow=true;keyLight.shadow.mapSize.set(1024,1024);keyLight.shadow.camera.left=-18;keyLight.shadow.camera.right=18;keyLight.shadow.camera.top=18;keyLight.shadow.camera.bottom=-18;scene.add(keyLight);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,H),floorMat);floor.rotation.x=-Math.PI/2;floor.position.set(W/2,0,H/2);floor.receiveShadow=true;world.add(floor);
-const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(W,H),darkMat);ceiling.rotation.x=Math.PI/2;ceiling.position.set(W/2,3.5,H/2);world.add(ceiling);
-const gridHelper=new THREE.GridHelper(60,60,0x244453,0x172b38);gridHelper.position.set(W/2,.012,H/2);gridHelper.scale.set(W/60,1,H/60);world.add(gridHelper);
+const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(W,H),mat(0x293b45,.25,.7));ceiling.rotation.x=Math.PI/2;ceiling.position.set(W/2,3.5,H/2);world.add(ceiling);
+const gridHelper=new THREE.GridHelper(60,60,0x547c8a,0x38505a);gridHelper.position.set(W/2,.012,H/2);gridHelper.scale.set(W/60,1,H/60);world.add(gridHelper);
 const wallBoxes=[];
 for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(grid[z][x]==='#'){
  const g=new THREE.Group();g.position.set(x+.5,0,z+.5);world.add(g);
@@ -45,8 +45,8 @@ for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(grid[z][x]==='#'){
  const side=new THREE.Mesh(new THREE.BoxGeometry(.045,2.5,.045),trimMat);side.position.set(.39,1.8,.55);g.add(side);
  wallBoxes.push(g);
 }
-function addLight(x,z,color=0x54dfff,intensity=3){const l=new THREE.PointLight(color,intensity,7,2);l.position.set(x,2.85,z);scene.add(l);const glow=new THREE.Mesh(new THREE.BoxGeometry(.55,.035,.12),new THREE.MeshBasicMaterial({color}));glow.position.set(x,3.25,z);world.add(glow)}
-for(let z=1;z<H-1;z+=3)for(let x=1;x<W-1;x+=4)if(!isWall(x,z))addLight(x+.5,z+.5,(x+z)%2?0x3bd8ff:0xffb45e,2.1);
+function addLight(x,z,color=0x8beaff,intensity=5){const l=new THREE.PointLight(color,intensity,10,1.4);l.position.set(x,2.85,z);scene.add(l);const glow=new THREE.Mesh(new THREE.BoxGeometry(.55,.035,.12),new THREE.MeshBasicMaterial({color}));glow.position.set(x,3.25,z);world.add(glow)}
+for(let z=1;z<H-1;z+=2)for(let x=1;x<W-1;x+=3)if(!isWall(x+.5,z+.5))addLight(x+.5,z+.5,(x+z)%2?0x72dfff:0xffc477,4.2);
 // Architectural details: floor strips, wall conduits, console stations.
 for(let z=1;z<H-1;z++)for(let x=1;x<W-1;x++)if(!isWall(x,z)&&((x*3+z*5)%13===0)){
  const consoleG=new THREE.Group();consoleG.position.set(x+.5,0,z+.5);world.add(consoleG);
@@ -83,7 +83,9 @@ function makeDroid(x,z){
 const enemies=[makeDroid(3.5,5.5),makeDroid(16.5,5.5),makeDroid(8.5,9.5),makeDroid(17.5,13.5)];
 // First-person maintenance hammer: anchored to the camera, with a deliberately weighty swing.
 const weapon=new THREE.Group();camera.add(weapon);weapon.position.set(.48,-.43,-.72);weapon.rotation.set(-.08,-.14,-.12);
-const handle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.75,10),mat(0x5a4434,.35,.55));handle.rotation.x=Math.PI/2;handle.position.z=.18;weapon.add(handle);
+const forearm=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.48,10),mat(0x344b58,.55,.48));forearm.rotation.x=Math.PI/2;forearm.position.set(.02,-.18,.30);weapon.add(forearm);
+const cuff=new THREE.Mesh(new THREE.TorusGeometry(.12,.025,8,18),trimMat);cuff.position.set(.02,-.12,.12);weapon.add(cuff);
+const handle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.75,10),mat(0x75543a,.25,.58));handle.rotation.x=Math.PI/2;handle.position.z=.18;weapon.add(handle);
 const head=new THREE.Mesh(new THREE.BoxGeometry(.55,.2,.24),mat(0x83939a,.85,.25));head.position.set(0,.05,-.19);head.castShadow=true;weapon.add(head);
 const cap=new THREE.Mesh(new THREE.BoxGeometry(.16,.25,.27),amberMat);cap.position.set(-.2,.05,-.19);weapon.add(cap);
 const grip=new THREE.Mesh(new THREE.TorusGeometry(.08,.018,7,14),trimMat);grip.position.set(0,-.12,.12);weapon.add(grip);
@@ -114,9 +116,9 @@ function updateEnemies(dt){
  }
 }
 function updateCombat(dt){
- if(swing>0){swing=Math.max(0,swing-dt);const t=1-swing/.55;weapon.rotation.x=-.08-Math.sin(t*Math.PI)*1.5;weapon.rotation.y=-.14+Math.sin(t*Math.PI)*.28;weapon.position.y=-.43+Math.sin(t*Math.PI)*.17;
+ if(swing>0){swing=Math.max(0,swing-dt);const t=1-swing/.55;const arc=Math.sin(t*Math.PI);weapon.rotation.z=-.10-arc*1.05;weapon.rotation.x=-.04+arc*.42;weapon.rotation.y=-.12-arc*.18;weapon.position.y=-.43-arc*.10;
   if(!hitDone&&t>.3){hitDone=true;let target=null,best=2.05;for(const e of enemies){if(!e.alive)continue;const dx=e.x-player.x,dz=e.z-player.z,d=Math.hypot(dx,dz),dot=(dx*(-Math.sin(player.yaw))+dz*(-Math.cos(player.yaw)))/Math.max(d,.001);if(d<best&&dot>.25){best=d;target=e}}if(target){target.stun=2.2;score+=150;toast('BREACH HIT // DROID STAGGERED');updateHud()}}
- }else{weapon.rotation.x=THREE.MathUtils.damp(weapon.rotation.x,-.08,12,dt);weapon.rotation.y=THREE.MathUtils.damp(weapon.rotation.y,-.14,12,dt);weapon.position.y=THREE.MathUtils.damp(weapon.position.y,-.43,12,dt)}
+ }else{weapon.rotation.x=THREE.MathUtils.damp(weapon.rotation.x,-.04,15,dt);weapon.rotation.y=THREE.MathUtils.damp(weapon.rotation.y,-.12,15,dt);weapon.rotation.z=THREE.MathUtils.damp(weapon.rotation.z,-.10,15,dt);weapon.position.y=THREE.MathUtils.damp(weapon.position.y,-.43,15,dt)}
  if(empPulse>0){empPulse=Math.max(0,empPulse-dt*1.6)}
 }
 function collect(dt){for(const p of pickups){if(!p.active)continue;p.group.rotation.y+=dt*1.2;p.group.position.y=.38+Math.sin(elapsed*2.4+p.x)*.08;if(Math.hypot(player.x-p.x,player.z-p.z)<.62){p.active=false;p.group.visible=false;player.parts++;score+=p.special?300:100;if(p.special)player.energy=Math.min(100,player.energy+22);else player.energy=Math.min(100,player.energy+4);toast(p.special?'POWER CORE RECOVERED':'DROID PART ACQUIRED');updateHud()}}}
