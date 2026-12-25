@@ -3,93 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#090d11">
+<meta name="theme-color" content="#080d12">
 <title>CYBERNETIC UPRISING</title>
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#080d11;--panel:#111a20;--amber:#ffb347;--red:#ff4b3e;--cyan:#67e8f9;--muted:#81919b}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090c;color:#e9f0f2;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;touch-action:none}
-body{display:flex;align-items:center;justify-content:center}
-#shell{position:relative;width:100vw;height:100dvh;max-width:1500px;max-height:900px;background:radial-gradient(ellipse at 50% 40%,#18232a 0%,#080d11 70%);overflow:hidden}
+:root{--amber:#ffb347;--cyan:#72e6f2;--red:#ff554d;--panel:#0b141bdc}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090d;color:#e9f1f3;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;touch-action:none}
+#shell{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#080d12}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#topbar{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:10px;text-shadow:0 2px 8px #000}
-.stat{background:#0b1218d9;border:1px solid #39454b;padding:7px 10px;min-width:86px;backdrop-filter:blur(8px);box-shadow:0 5px 18px #0008}
-.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px}.stat strong{font-size:16px;color:#fff}
-#statsLeft,#statsRight{display:flex;gap:7px}
-#mission{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);text-align:center;pointer-events:none;width:min(42%,420px);text-shadow:0 2px 8px #000}
-#mission b{font-size:11px;letter-spacing:2px;color:var(--amber)}#mission span{display:block;font-size:10px;color:#c4d0d5;margin-top:4px}
-#bottom{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
-#hint{font-size:10px;color:#a6b5bb;background:#0b1218cc;border:1px solid #39454b;padding:7px 10px;max-width:48%}
-#controls{display:flex;gap:10px;align-items:end;pointer-events:auto}
-.dpad{display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px 42px;gap:3px}
-.ctrl{border:1px solid #71818a88;background:#17232bdc;color:#e9f0f2;border-radius:9px;font-size:19px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:inset 0 1px #ffffff20,0 4px 10px #0008}
-.ctrl:active,.ctrl.active{background:#70471d;border-color:var(--amber);color:#fff}
-#overcharge{height:44px;padding:0 13px;border-color:#ffb34799;color:#ffca72;font-size:10px;letter-spacing:1px;font-weight:bold}
-#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#05090deF,#101a20dd);padding:22px}
-.card{width:min(580px,94vw);max-height:90%;overflow:auto;background:linear-gradient(145deg,#17232aee,#0b1116f5);border:1px solid #64747c88;box-shadow:0 20px 80px #000c;padding:clamp(20px,4vw,38px);position:relative}
-.kicker{font-size:10px;letter-spacing:3px;color:var(--amber);margin-bottom:12px}
-h1{font-size:clamp(26px,5vw,46px);line-height:1.02;margin:0 0 12px;letter-spacing:-1.5px}
-h1 em{font-style:normal;color:var(--amber)}
-p{color:#b5c2c8;font-size:13px;line-height:1.6}
-button{font:inherit;cursor:pointer}
-.action{margin-top:14px;background:var(--amber);color:#111820;border:0;padding:13px 18px;font-weight:900;letter-spacing:1.5px;min-width:170px}
-.action.secondary{background:transparent;color:#d8e2e6;border:1px solid #66757d}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.tile{border:1px solid #435159;padding:10px;background:#0a1116}.tile small{color:var(--amber);letter-spacing:1px}.tile div{font-size:11px;color:#d5dfe3;margin-top:5px}
-#toast{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);opacity:0;transition:.25s;background:#0b1218eF;border:1px solid var(--amber);padding:9px 14px;color:#ffd28d;font-size:11px;letter-spacing:1px;pointer-events:none}
+#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 8px #000}
+.top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.group{display:flex;gap:7px}.stat{background:var(--panel);border:1px solid #61717b66;padding:7px 10px;min-width:76px;backdrop-filter:blur(8px)}
+.stat small{display:block;color:#8da1aa;font-size:9px;letter-spacing:1.5px}.stat strong{font-size:15px}
+#mission{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;width:36%;color:#d5e0e4}
+#mission b{font-size:11px;letter-spacing:2px;color:var(--amber)}#mission span{display:block;font-size:10px;margin-top:5px}
+#crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.7}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:#c5e8e8;box-shadow:0 0 6px #72e6f2}
+#crosshair:before{width:1px;height:18px;left:8px}#crosshair:after{height:1px;width:18px;top:8px}
+#bottom{position:absolute;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end}
+#hint{background:var(--panel);border:1px solid #52616a66;padding:7px 10px;font-size:9px;color:#b4c2c8}
+#controls{display:flex;align-items:end;gap:10px;pointer-events:auto}
+.pad{display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px 42px;gap:3px}
+.ctrl{border:1px solid #84959b88;background:#15232bdc;color:#eff7f8;border-radius:9px;font: bold 17px ui-monospace,monospace;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:inset 0 1px #fff2,0 4px 12px #0008}
+.ctrl:active,.ctrl.active{background:#68451e;border-color:var(--amber)}
+#turn{display:flex;gap:4px}.turn{width:42px;height:42px}
+#emp{height:42px;padding:0 12px;color:#ffd18a;border-color:#ffb34799;font-size:10px;letter-spacing:1px}
+#toast{position:absolute;top:22%;left:50%;transform:translate(-50%,-8px);opacity:0;transition:.2s;background:#0b151ded;border:1px solid var(--amber);padding:9px 14px;color:#ffd28d;font-size:11px;letter-spacing:1px;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#05090deF,#101a20dd);padding:20px}
+.card{width:min(590px,94vw);max-height:90%;overflow:auto;background:linear-gradient(145deg,#17242bee,#0a1117f7);border:1px solid #64778099;box-shadow:0 20px 80px #000c;padding:clamp(20px,4vw,38px)}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--amber);margin-bottom:12px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1;margin:0 0 14px;letter-spacing:-1.5px}h1 em{font-style:normal;color:var(--amber)}
+p{color:#b8c6cc;font-size:13px;line-height:1.6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.action{background:var(--amber);color:#111820;border:0;padding:13px 18px;font:900 12px ui-monospace,monospace;letter-spacing:1.5px;min-width:175px}
+.action.secondary{background:transparent;color:#d8e2e6;border:1px solid #66757d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.tile{border:1px solid #435159;padding:10px;background:#0a1116}.tile small{color:var(--amber);letter-spacing:1px}.tile div{font-size:11px;color:#d5dfe3;margin-top:5px}
 @media(orientation:portrait){#shell:after{content:"ROTATE DEVICE TO LANDSCAPE";position:absolute;inset:0;background:#080d11f5;z-index:20;display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:14px;letter-spacing:2px;text-align:center;padding:30px}#overlay{z-index:21}}
-@media(max-width:700px){.stat{min-width:65px;padding:5px 7px}.stat strong{font-size:13px}#mission{top:66px;width:65%}#mission b{font-size:9px}.dpad{grid-template-columns:36px 36px 36px;grid-template-rows:36px 36px 36px}.ctrl{font-size:16px}#hint{font-size:9px}}
+@media(max-width:760px){.stat{min-width:58px;padding:5px 7px}.stat strong{font-size:12px}#mission{top:62px;width:62%}#mission b{font-size:9px}.pad{grid-template-columns:35px 35px 35px;grid-template-rows:35px 35px 35px}.ctrl{font-size:15px}.turn{width:35px;height:35px}#hint{font-size:8px;max-width:35%}}
 </style>
 </head>
-<body>
-<div id="shell">
+<body><div id="shell">
 <canvas id="game"></canvas>
-<div id="topbar">
- <div id="statsLeft">
-  <div class="stat"><small>INTEGRITY</small><strong id="health">100%</strong></div>
-  <div class="stat"><small>DATA</small><strong id="data">000</strong></div>
+<div id="hud">
+ <div class="top">
+  <div class="group"><div class="stat"><small>INTEGRITY</small><strong id="health">100%</strong></div><div class="stat"><small>DATA</small><strong id="data">000</strong></div></div>
+  <div id="mission"><b>SECTOR 01 // INTAKE</b><span id="objective">Recover data fragments</span></div>
+  <div class="group"><div class="stat"><small>ENERGY</small><strong id="energy">000</strong></div><div class="stat"><small>SCORE</small><strong id="score">00000</strong></div></div>
  </div>
- <div id="mission"><b id="levelName">SECTOR 01 // INTAKE</b><span id="objective">Recover data packets: 0 / 0</span></div>
- <div id="statsRight">
-  <div class="stat"><small>ENERGY</small><strong id="energy">000</strong></div>
-  <div class="stat"><small>SCORE</small><strong id="score">00000</strong></div>
- </div>
-</div>
-<div id="bottom">
- <div id="hint">SWIPE TO STEER · COLLECT DATA · AVOID SENTINELS</div>
- <div id="controls">
-  <div class="dpad">
-   <div></div><button class="ctrl" data-dir="up">▲</button><div></div>
-   <button class="ctrl" data-dir="left">◀</button><div></div><button class="ctrl" data-dir="right">▶</button>
-   <div></div><button class="ctrl" data-dir="down">▼</button><div></div>
+ <div id="crosshair"></div>
+ <div id="bottom">
+  <div id="hint">WASD MOVE · ARROWS TURN · SPACE EMP</div>
+  <div id="controls">
+   <div class="pad">
+    <div></div><button class="ctrl" data-key="forward">▲</button><div></div>
+    <button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="back">▼</button><button class="ctrl" data-key="right">▶</button>
+    <div></div><div></div><div></div>
+   </div>
+   <div id="turn"><button class="ctrl turn" data-key="turnL">↶</button><button class="ctrl turn" data-key="turnR">↷</button></div>
+   <button class="ctrl" id="emp">EMP</button>
   </div>
-  <button class="ctrl" id="overcharge">EMP<br>BURST</button>
  </div>
 </div>
 <div id="toast"></div>
-<div id="overlay">
- <div class="card" id="panel">
-  <div class="kicker">MOTOR CITY NETWORK // SECURITY SUBSYSTEM</div>
-  <h1>CYBERNETIC<br><em>UPRISING</em></h1>
-  <p>A corporate protection intelligence has seized the city's machine network. You are a rogue security process with one directive: take the grid back.</p>
-  <div class="grid">
-   <div class="tile"><small>01 / RECOVER</small><div>Collect data packets and energy fragments.</div></div>
-   <div class="tile"><small>02 / SURVIVE</small><div>Sentinels patrol, pursue, and intercept.</div></div>
-   <div class="tile"><small>03 / OVERCHARGE</small><div>Build energy, then trigger a short EMP state.</div></div>
-   <div class="tile"><small>04 / RECLAIM</small><div>Clear the sector and reach the uplink.</div></div>
-  </div>
-  <div class="actions"><button class="action" id="start">INITIALIZE SYSTEM</button><button class="action secondary" id="how">CONTROLS</button></div>
-  <p style="font-size:10px;color:#82939b">PROTOTYPE 001 · LOCAL SAVE · NO ACCOUNT REQUIRED</p>
+<div id="overlay"><div class="card" id="panel">
+ <div class="kicker">MOTOR CITY NETWORK // SECURITY SUBSYSTEM</div>
+ <h1>CYBERNETIC<br><em>UPRISING</em></h1>
+ <p>The city's machine network has fallen under the control of its own protection intelligence. You are a rogue security process, inserted into the abandoned intake sector. Recover the data fragments. Find the uplink. Stay alive.</p>
+ <div class="grid">
+  <div class="tile"><small>01 / NAVIGATE</small><div>Explore the station in first-person 3D.</div></div>
+  <div class="tile"><small>02 / RECOVER</small><div>Find glowing data fragments in the corridors.</div></div>
+  <div class="tile"><small>03 / SURVIVE</small><div>Evade patrol sentinels or disable them with an EMP.</div></div>
+  <div class="tile"><small>04 / ESCAPE</small><div>Reach the uplink after collecting the sector data.</div></div>
  </div>
-</div>
-</div>
+ <div class="actions"><button class="action" id="start">ENTER SECTOR</button><button class="action secondary" id="how">CONTROLS</button></div>
+ <p style="font-size:10px;color:#82939b">PROTOTYPE 002 · FIRST-PERSON RAYCASTER · LOCAL SAVE</p>
+</div></div></div>
 <script>
 (()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const $=id=>document.getElementById(id);
-const map=[
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+const raw=[
 "#####################",
 "#.........#.........#",
 "#.###.###.#.###.###.#",
@@ -108,49 +101,54 @@ const map=[
 "#o....#.....#....o..#",
 "#####################"
 ];
-const TILE=32, dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-let W=0,H=0,scale=1,ox=0,oy=0,last=0,raf=0,mode='menu',score=0,data=0,energy=0,health=100,over=0,toastTimer=0;
-let grid=[],player,enemies=[],pellets=0,level=1,checkpoint={x:1,y:1},particles=[],fruit=0;
-const saved=JSON.parse(localStorage.getItem('cyber-uprising-save')||'{}');
-score=saved.score||0;level=saved.level||1;
-function resize(){const dpr=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const mw=map[0].length*TILE,mh=map.length*TILE;scale=Math.min((W-36)/mw,(H-130)/mh);ox=(W-mw*scale)/2;oy=(H-mh*scale)/2+8}
+const map=raw.map(r=>r.split('')),MW=map[0].length,MH=map.length;
+let w=0,h=0,dpr=1,mode='menu',last=0,score=0,data=0,energy=0,health=100,over=0,player,enemies=[],fragments=[],exit={x:19.35,y:15.5},zbuf=[],toastTimer=0;
+const keys={forward:false,back:false,left:false,right:false,turnL:false,turnR:false};
+const save=JSON.parse(localStorage.getItem('cyber-uprising-save')||'{}');score=save.score||0;
+function resize(){dpr=Math.min(devicePixelRatio||1,1.7);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);zbuf=new Float32Array(Math.ceil(w/2))}
 addEventListener('resize',resize);resize();
-function build(){grid=map.map(r=>r.split(''));pellets=0;enemies=[];particles=[];for(let y=0;y<grid.length;y++)for(let x=0;x<grid[y].length;x++){if(grid[y][x]==='.')pellets++;if(grid[y][x]==='o')pellets++}
-player={x:10,y:11,px:10,py:11,dir:'left',want:'left',move:0,rot:0};checkpoint={x:10,y:11};
-enemies=[{x:9,y:8,px:9,py:8,dir:'up',type:0,t:0},{x:11,y:8,px:11,py:8,dir:'down',type:1,t:0},{x:10,y:7,px:10,py:7,dir:'left',type:2,t:0}];updateUI()}
-function wall(x,y){return !grid[y]||grid[y][x]==='#'}
-function setDir(d){if(!dirs[d]||mode!=='play')return;player.want=d;document.querySelectorAll('[data-dir]').forEach(b=>b.classList.toggle('active',b.dataset.dir===d))}
-function stepEntity(e,dt,speed){e.t+=dt;if(e.t<speed)return false;e.t=0;let d=e.dir,[dx,dy]=dirs[d];let nx=e.x+dx,ny=e.y+dy;if(wall(nx,ny)){if(e===player){const wd=player.want,[wx,wy]=dirs[wd];if(!wall(e.x+wx,e.y+wy)){e.dir=wd;d=wd;[dx,dy]=dirs[d];nx=e.x+dx;ny=e.y+dy}else return false}else{const opts=Object.keys(dirs).filter(k=>!wall(e.x+dirs[k][0],e.y+dirs[k][1])&&k!==({up:'down',down:'up',left:'right',right:'left'})[e.dir]);if(!opts.length)return false;d=opts[Math.floor(Math.random()*opts.length)];e.dir=d;[dx,dy]=dirs[d];nx=e.x+dx;ny=e.y+dy}}
-else if(e===player&&e.want!==e.dir){const [wx,wy]=dirs[e.want];if(!wall(e.x+wx,e.y+wy)){e.dir=e.want;[dx,dy]=dirs[e.dir];nx=e.x+dx;ny=e.y+dy}}
-e.px=e.x;e.py=e.y;e.x=nx;e.y=ny;return true}
-function updateUI(){$('health').textContent=health+'%';$('data').textContent=String(data).padStart(3,'0');$('energy').textContent=String(energy).padStart(3,'0');$('score').textContent=String(score).padStart(5,'0');$('objective').textContent=`Recover data packets: ${data} / ${pellets}`;$('levelName').textContent=`SECTOR 0${level} // INTAKE`;}
-function save(){localStorage.setItem('cyber-uprising-save',JSON.stringify({score,level,data,energy,health}))}
-function notify(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1500)}
-function burst(){if(mode!=='play'||energy<30||over>0)return;energy-=30;over=6;notify('OVERCHARGE ACTIVE');for(let i=0;i<24;i++)particles.push({x:player.x*TILE+TILE/2,y:player.y*TILE+TILE/2,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,t:1,c:'#ffb347'});updateUI()}
-function collect(){let c=grid[player.y][player.x];if(c==='.'||c==='o'){grid[player.y][player.x]=' ';data++;score+=c==='o'?50:10;energy=Math.min(100,energy+(c==='o'?25:2));if(c==='o')over=Math.max(over,3);updateUI();if(data%5===0)save();if(data>=pellets){mode='complete';save();showComplete()}}}
-function respawn(){health=Math.max(0,health-25);if(health<=0){mode='gameover';showGameOver();return}player.x=checkpoint.x;player.y=checkpoint.y;player.px=player.x;player.py=player.y;player.dir='left';player.want='left';notify('SYSTEM RESTORED · CHECKPOINT');updateUI();save()}
-function enemyMove(e){let choices=Object.keys(dirs).filter(k=>!wall(e.x+dirs[k][0],e.y+dirs[k][1])&&k!==({up:'down',down:'up',left:'right',right:'left'})[e.dir]);if(!choices.length)return;let d;if(e.type===0){d=choices.sort((a,b)=>dist(e.x+dirs[a][0],e.y+dirs[a][1],player.x,player.y)-dist(e.x+dirs[b][0],e.y+dirs[b][1],player.x,player.y))[0]}else if(e.type===1){let target={x:player.x+dirs[player.dir][0]*3,y:player.y+dirs[player.dir][1]*3};d=choices.sort((a,b)=>dist(e.x+dirs[a][0],e.y+dirs[a][1],target.x,target.y)-dist(e.x+dirs[b][0],e.y+dirs[b][1],target.x,target.y))[0]}else{d=choices[Math.floor(Math.random()*choices.length)]}e.dir=d;e.px=e.x;e.py=e.y;e.x+=dirs[d][0];e.y+=dirs[d][1]}
-function dist(x,y,a,b){return Math.abs(x-a)+Math.abs(y-b)}
-function update(dt){if(mode!=='play')return;let moved=stepEntity(player,dt,.105);if(moved)collect();if(over>0)over=Math.max(0,over-dt);enemies.forEach((e,i)=>{e.t+=dt;if(e.t>(i===1?.23:.29)){e.t=0;enemyMove(e)}if(e.x===player.x&&e.y===player.y){if(over>0){score+=200;e.x=10;e.y=8;e.px=e.x;e.py=e.y;notify('SENTINEL PURGED')}else respawn()}});particles=particles.filter(p=>p.t>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.t-=dt*1.5});}
-function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#070c10';ctx.fillRect(0,0,W,H);drawStars();ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);drawMap();drawParticles();drawPlayer();enemies.forEach(drawEnemy);ctx.restore();if(mode==='play'&&over>0){ctx.strokeStyle='#ffb34755';ctx.lineWidth=4;ctx.strokeRect(ox-4,oy-4,map[0].length*TILE*scale+8,map.length*TILE*scale+8)}}
-function drawStars(){for(let i=0;i<65;i++){let x=(i*137.5)%W,y=(i*79.3)%H;ctx.fillStyle=i%5===0?'#ffb34755':'#8da3ad30';ctx.fillRect(x,y,1.5,1.5)}}
-function drawMap(){for(let y=0;y<grid.length;y++)for(let x=0;x<grid[y].length;x++){let c=grid[y][x],px=x*TILE,py=y*TILE;if(c==='#'){ctx.fillStyle='#17232a';ctx.fillRect(px,py,TILE,TILE);ctx.fillStyle='#25343c';ctx.fillRect(px+2,py+2,TILE-4,TILE-4);ctx.strokeStyle='#b66b2b';ctx.globalAlpha=.42;ctx.lineWidth=1.5;ctx.strokeRect(px+3,py+3,TILE-6,TILE-6);ctx.globalAlpha=1;ctx.fillStyle='#ffb34722';ctx.fillRect(px+4,py+4,TILE-8,3)}else{ctx.fillStyle='#0b1419';ctx.fillRect(px,py,TILE,TILE);if(c==='.'||c==='o'){ctx.beginPath();ctx.fillStyle=c==='o'?'#ffb347':'#9fb4bd';ctx.shadowColor=c==='o'?'#ff9e32':'#9fb4bd';ctx.shadowBlur=c==='o'?13:5;ctx.arc(px+16,py+16,c==='o'?6:2.2,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}}}}
-function drawPlayer(){let x=(player.x*TILE+16),y=(player.y*TILE+16),a=player.dir==='left'?Math.PI:player.dir==='up'?-Math.PI/2:player.dir==='down'?Math.PI/2:0;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.shadowColor=over>0?'#ffb347':'#ffc65e';ctx.shadowBlur=over>0?24:12;ctx.fillStyle=over>0?'#fff0b4':'#ffbd4a';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,13,.28,Math.PI*2-.28);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#28343a';ctx.beginPath();ctx.arc(3,-5,2,0,Math.PI*2);ctx.fill();ctx.restore()}
-function drawEnemy(e){let x=e.x*TILE+16,y=e.y*TILE+16;let colors=['#ff5447','#e9e9e4','#73d5df'];ctx.save();ctx.shadowColor=colors[e.type];ctx.shadowBlur=13;ctx.fillStyle=colors[e.type];ctx.beginPath();ctx.roundRect(x-11,y-11,22,22,7);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#111820';ctx.fillRect(x-6,y-3,4,6);ctx.fillRect(x+2,y-3,4,6);ctx.fillStyle='#fff';ctx.fillRect(x-5,y-2,2,2);ctx.fillRect(x+3,y-2,2,2);ctx.restore()}
-function drawParticles(){particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.t);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,3)});ctx.globalAlpha=1}
-function loop(t){let dt=Math.min((t-last)/1000,.05);last=t;update(dt);draw();raf=requestAnimationFrame(loop)}
-function showPanel(title,body,buttons){$('panel').innerHTML=`<div class="kicker">MOTOR CITY NETWORK // SECURITY SUBSYSTEM</div><h1>${title}</h1><p>${body}</p><div class="actions">${buttons}</div>`;$('overlay').style.display='flex'}
-function showComplete(){showPanel('SECTOR <em>RECLAIMED</em>','Uplink restored. The city network has registered your presence. This prototype sector is clear; the campaign framework is ready for expansion.',`<button class="action" onclick="location.reload()">RETURN TO MENU</button>`)}
-function showGameOver(){showPanel('SIGNAL <em>LOST</em>','Integrity depleted. The hostile network has reclaimed this sector.',`<button class="action" onclick="location.reload()">REBOOT</button>`)}
-$('start').onclick=()=>{build();mode='play';$('overlay').style.display='none';notify('SECURITY PROCESS ONLINE')};
-$('how').onclick=()=>showPanel('FIELD <em>MANUAL</em>','Swipe anywhere on the maze or use the directional pad. Collect data packets to raise your score and energy. Amber nodes grant a brief overcharge. The EMP button consumes 30 energy and temporarily disables sentinels on contact. Landscape orientation is required.',`<button class="action" onclick="location.reload()">BACK</button>`);
-document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();setDir(b.dataset.dir)})});
-$('overcharge').addEventListener('pointerdown',e=>{e.preventDefault();burst()});
-let sx=0,sy=0;canvas.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});canvas.addEventListener('pointerup',e=>{let dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>14)setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
-addEventListener('keydown',e=>{let m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(m[e.key]){e.preventDefault();setDir(m[e.key])}if(e.key===' '){e.preventDefault();burst()}});
-build();requestAnimationFrame(loop);
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+function wall(x,y){return !map[Math.floor(y)]||map[Math.floor(y)][Math.floor(x)]==='#'}
+function blocked(x,y,r=.19){return wall(x-r,y-r)||wall(x+r,y-r)||wall(x-r,y+r)||wall(x+r,y+r)}
+function reset(){data=0;energy=0;health=100;over=0;fragments=[];enemies=[];for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]==='.'||map[y][x]==='o'){fragments.push({x:x+.5,y:y+.5,big:map[y][x]==='o',taken:false});map[y][x]=' '}}
+ player={x:10.5,y:11.5,a:-Math.PI/2};enemies=[{x:9.5,y:8.5,a:0,type:0,t:0,stun:0},{x:11.5,y:8.5,a:Math.PI,type:1,t:1,stun:0},{x:10.5,y:7.5,a:0,type:2,t:2,stun:0}];updateUI()}
+function updateUI(){$('health').textContent=health+'%';$('data').textContent=String(data).padStart(3,'0');$('energy').textContent=String(energy).padStart(3,'0');$('score').textContent=String(score).padStart(5,'0');$('objective').textContent=data+' / '+fragments.length+' fragments recovered · '+(data===fragments.length?'FIND UPLINK':'locate the fragments')}
+function saveGame(){localStorage.setItem('cyber-uprising-save',JSON.stringify({score}))}
+function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1600)}
+function burst(){if(mode!=='play'||energy<30||over>0)return;energy-=30;over=5;enemies.forEach(e=>e.stun=5);notify('EMP PULSE // SENTINELS DISABLED');updateUI()}
+function start(){reset();mode='play';$('overlay').style.display='none';notify('SECURITY PROCESS ONLINE')}
+function show(title,body,button){$('panel').innerHTML='<div class="kicker">MOTOR CITY NETWORK // SECURITY SUBSYSTEM</div><h1>'+title+'</h1><p>'+body+'</p><div class="actions"><button class="action" id="again">'+button+'</button></div>';$('overlay').style.display='flex';$('again').onclick=()=>{mode='menu';location.reload()}}
+function endGame(win){mode=win?'complete':'gameover';saveGame();show(win?'SECTOR <em>RECLAIMED</em>':'SIGNAL <em>LOST</em>',win?'Uplink restored. The city network has registered your presence. Sector 01 is secure—for now.':'Integrity depleted. The hostile network has reclaimed this sector.','REBOOT SECTOR')}
+function castRay(angle){let rx=Math.cos(angle),ry=Math.sin(angle),mx=Math.floor(player.x),my=Math.floor(player.y),ddx=Math.abs(1/(rx||1e-9)),ddy=Math.abs(1/(ry||1e-9)),sx=rx<0?-1:1,sy=ry<0?-1:1,sdx=(rx<0?player.x-mx:mx+1-player.x)*ddx,sdy=(ry<0?player.y-my:my+1-player.y)*ddy,side=0,hit=0,dist=0;
+ for(let i=0;i<64;i++){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}if(!map[my]||map[my][mx]==='#'){hit=1;break}}
+ dist=side===0?(mx-player.x+(1-sx)/2)/(rx||1e-9):(my-player.y+(1-sy)/2)/(ry||1e-9);return {dist:Math.max(.001,dist),side,mx,my,rx,ry}}
+function render(){let sky=ctx.createLinearGradient(0,0,0,h/2);sky.addColorStop(0,'#050b12');sky.addColorStop(1,'#1a2a34');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h/2);let floor=ctx.createLinearGradient(0,h/2,0,h);floor.addColorStop(0,'#20272b');floor.addColorStop(1,'#05080b');ctx.fillStyle=floor;ctx.fillRect(0,h/2,w,h/2);
+ const fov=Math.PI/3,cols=Math.ceil(w/2);for(let i=0;i<cols;i++){let a=player.a-fov/2+(i/cols)*fov,r=castRay(a),d=r.dist*Math.cos(a-player.a);zbuf[i]=d;let line=Math.min(h*1.5,h/d),top=(h-line)/2,shade=Math.max(.18,1-d/12)*(r.side?.72:1),stripe=(r.mx+r.my)%3===0;let base=stripe?[71,105,116]:[48,76,87];let glow= Math.max(0,1-d/5)*.22;ctx.fillStyle='rgb('+Math.floor(base[0]*shade+35*glow)+','+Math.floor(base[1]*shade+120*glow)+','+Math.floor(base[2]*shade+140*glow)+')';ctx.fillRect(i*2,top,2.2,line);ctx.fillStyle='rgba(150,205,211,'+(.09*shade)+')';ctx.fillRect(i*2,top,2,line*.025);ctx.fillStyle='rgba(0,0,0,'+(.15+Math.min(.5,d/16))+')';ctx.fillRect(i*2,top+line*.86,2,line*.14)}
+ // corridor floor guide lines
+ ctx.strokeStyle='#70d7df16';ctx.lineWidth=1;for(let j=1;j<9;j++){let yy=h/2+(j*j/81)*(h/2);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}
+ drawSprites();
+ // subtle vignette and scanner tint
+ let vg=ctx.createRadialGradient(w/2,h/2,h*.12,w/2,h/2,h*.8);vg.addColorStop(0,'transparent');vg.addColorStop(1,'#0009');ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+ if(over>0){ctx.fillStyle='rgba(255,177,71,'+(.04+Math.sin(performance.now()/70)*.025)+')';ctx.fillRect(0,0,w,h)}
+}
+function drawSprites(){let list=[];fragments.forEach(f=>{if(!f.taken)list.push({...f,kind:'fragment'})});enemies.forEach(e=>list.push({...e,kind:'enemy',ref:e}));list.push({...exit,kind:'exit'});list.sort((a,b)=>dist2(b)-dist2(a));for(const s of list){let dx=s.x-player.x,dy=s.y-player.y,dist=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)-player.a;while(angle>Math.PI)angle-=Math.PI*2;while(angle< -Math.PI)angle+=Math.PI*2;if(Math.abs(angle)>Math.PI/3+.25||dist<.15)continue;let sx=w/2+(Math.tan(angle)/(Math.tan(Math.PI/6)))*(w/2),size=Math.min(h*1.1,h/(dist*.9)),idx=Math.floor(sx/2);if(idx<0||idx>=zbuf.length||dist>zbuf[idx]+.15)continue;let y=h/2-size*.48,alpha=Math.max(.25,1-dist/13);ctx.save();ctx.globalAlpha=alpha;
+ if(s.kind==='fragment'){let pulse=.7+.3*Math.sin(performance.now()/230+s.x);ctx.shadowBlur=18;ctx.shadowColor=s.big?'#ffb347':'#69e8f4';ctx.fillStyle=s.big?'#ffbc59':'#83f3f5';ctx.translate(sx,y+size*.48);ctx.rotate(performance.now()/900);ctx.fillRect(-size*.075*pulse,-size*.075*pulse,size*.15*pulse,size*.15*pulse);ctx.strokeStyle='#e9ffff';ctx.lineWidth=1;ctx.strokeRect(-size*.12,-size*.12,size*.24,size*.24)}
+ else if(s.kind==='exit'){ctx.shadowBlur=22;ctx.shadowColor='#70f0bb';ctx.strokeStyle=data===fragments.length?'#8affc4':'#61747a';ctx.lineWidth=Math.max(2,size*.025);ctx.strokeRect(sx-size*.23,y+size*.15,size*.46,size*.7);ctx.fillStyle=data===fragments.length?'#69f0b0':'#394b50';ctx.fillRect(sx-size*.15,y+size*.25,size*.3,size*.55)}
+ else{let col=s.ref.stun>0?'#7cf5e4':['#ff5b50','#f1e8d6','#79dce8'][s.type];ctx.shadowBlur=22;ctx.shadowColor=col;ctx.fillStyle='#10191e';ctx.fillRect(sx-size*.22,y+size*.25,size*.44,size*.56);ctx.fillStyle=col;ctx.fillRect(sx-size*.19,y+size*.2,size*.38,size*.18);ctx.fillStyle='#ff4e44';ctx.fillRect(sx-size*.11,y+size*.28,size*.07,size*.055);ctx.fillRect(sx+size*.04,y+size*.28,size*.07,size*.055);ctx.fillStyle='#52666d';ctx.fillRect(sx-size*.28,y+size*.76,size*.56,size*.07)}
+ ctx.restore()}function dist2(s){return (s.x-player.x)**2+(s.y-player.y)**2}}
+function move(dt){let turn=(keys.turnR?1:0)-(keys.turnL?1:0);player.a+=turn*2.15*dt;let forward=(keys.forward?1:0)-(keys.back?1:0),strafe=(keys.right?1:0)-(keys.left?1:0);let speed=2.15*(over>0?1.12:1),vx=(Math.cos(player.a)*forward-Math.sin(player.a)*strafe)*speed*dt,vy=(Math.sin(player.a)*forward+Math.cos(player.a)*strafe)*speed*dt;let nx=player.x+vx,ny=player.y+vy;if(!blocked(nx,player.y))player.x=nx;if(!blocked(player.x,ny))player.y=ny}
+function update(dt){if(mode!=='play')return;move(dt);if(over>0)over=Math.max(0,over-dt);
+ for(const f of fragments){if(!f.taken&&Math.hypot(f.x-player.x,f.y-player.y)<.48){f.taken=true;data++;score+=f.big?50:10;energy=Math.min(100,energy+(f.big?25:3));if(f.big)notify('POWER CELL // OVERCHARGE');updateUI();if(data%5===0)saveGame()}}
+ enemies.forEach((e,i)=>{if(e.stun>0){e.stun-=dt;return}e.t+=dt;if(e.t<(i===1?1.5:1.8))return;e.t=0;let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy);if(d<8){let vx=dx/d*.72,vy=dy/d*.72,nx=e.x+vx,ny=e.y+vy;if(!blocked(nx,e.y,.2))e.x=nx;if(!blocked(e.x,ny,.2))e.y=ny}else{let a=e.a+(Math.random()-.5)*1.5,nx=e.x+Math.cos(a)*.65,ny=e.y+Math.sin(a)*.65;if(!blocked(nx,ny,.2)){e.x=nx;e.y=ny;e.a=a}}if(Math.hypot(e.x-player.x,e.y-player.y)<.55){if(over>0){e.stun=5;e.x=10.5;e.y=8.5;score+=200;notify('SENTINEL DISABLED')}else{health-=25;player.x=10.5;player.y=11.5;notify('INTEGRITY HIT // '+health+'%');if(health<=0)endGame(false);updateUI()}}});
+ if(data===fragments.length&&Math.hypot(exit.x-player.x,exit.y-player.y)<.85)endGame(true);
+}
+function loop(t){let dt=Math.min((t-last)/1000,.04);last=t;if(mode==='play')update(dt);render();requestAnimationFrame(loop)}
+$('start').onclick=start;
+$('how').onclick=()=>{$('panel').innerHTML='<div class="kicker">FIELD MANUAL</div><h1>CONTROL <em>SCHEME</em></h1><p><b>Move:</b> WASD or the directional pad. <b>Turn:</b> left/right arrow keys or the curved-arrow buttons. On a keyboard, mouse-free turning keeps this prototype simple and reliable on iPad. <b>EMP:</b> Spacebar or EMP button; costs 30 energy and disables nearby sentinels briefly. Recover every data fragment, then find the green uplink gate.</p><div class="actions"><button class="action" id="back">BACK</button></div>';$('back').onclick=()=>location.reload()};
+$('emp').addEventListener('pointerdown',e=>{e.preventDefault();burst()});
+document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;const down=e=>{e.preventDefault();keys[k]=true;b.classList.add('active')},up=e=>{e.preventDefault();keys[k]=false;b.classList.remove('active')};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up)});
+addEventListener('keydown',e=>{let mapKey={w:'forward',ArrowUp:'forward',s:'back',ArrowDown:'back',a:'left',ArrowLeft:'turnL',d:'right',ArrowRight:'turnR'};if(mapKey[e.key]){e.preventDefault();keys[mapKey[e.key]]=true}if(e.code==='Space'){e.preventDefault();burst()}});
+addEventListener('keyup',e=>{let mapKey={w:'forward',ArrowUp:'forward',s:'back',ArrowDown:'back',a:'left',ArrowLeft:'turnL',d:'right',ArrowRight:'turnR'};if(mapKey[e.key])keys[mapKey[e.key]]=false});
+reset();requestAnimationFrame(loop);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
